@@ -1,9 +1,9 @@
-package com.afolayanseyi.randomquotes.data
+package com.afolayanseyi.randomquotes.domain
 
 import com.afolayanseyi.randomquotes.data.model.RandomQuote
 import kotlinx.coroutines.flow.Flow
 
-interface IRandomQuoteRepository {
+interface RandomQuoteRepository {
     fun getRandomQuotes(): Flow<List<RandomQuote>>
 
     fun fetchNewRandomQuote(): Flow<Result<RandomQuote>>

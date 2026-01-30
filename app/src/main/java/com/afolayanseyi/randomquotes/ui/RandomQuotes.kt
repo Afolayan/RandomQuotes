@@ -24,6 +24,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -45,6 +46,16 @@ fun RandomQuotesScreen(
     val uiState = viewModel.quotesUiState.collectAsState().value
     val snackbarHostState = remember { SnackbarHostState() }
 
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect { effects ->
+            when(effects) {
+                UiEffects.NavigateBack -> {}
+                is UiEffects.ShowErrorMessage -> {
+
+                }
+            }
+        }
+    }
     val onErrorAction: (String) -> Unit = { message ->
         coroutineScope.launch {
             snackbarHostState.showSnackbar(

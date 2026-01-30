@@ -11,8 +11,8 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
-import retrofit2.create
 import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.create
 import javax.inject.Singleton
 
 @InstallIn(SingletonComponent::class)
@@ -22,7 +22,6 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideRandomQuoteApiService(retrofit: Retrofit): RandomQuoteApiService = retrofit.create()
-//        retrofit.create(RandomQuoteApiService::class.java)
 
     @Singleton
     @Provides

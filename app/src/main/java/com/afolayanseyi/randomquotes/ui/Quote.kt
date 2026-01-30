@@ -11,6 +11,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -19,6 +20,12 @@ import kotlin.random.Random
 
 @Composable
 internal fun Quote(quote: RandomQuote, modifier: Modifier = Modifier) {
+    val redValue = remember {
+        Random.nextFloat()
+    }
+    val blueValue = remember {
+        Random.nextFloat()
+    }
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -26,8 +33,8 @@ internal fun Quote(quote: RandomQuote, modifier: Modifier = Modifier) {
         shape = RoundedCornerShape(Dimensions.One),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.secondary.copy(
-                red = Random.nextFloat(),
-                blue = Random.nextFloat()
+                red = redValue,
+                blue = blueValue
             )
         )
     ) {
